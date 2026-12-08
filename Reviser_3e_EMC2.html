@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Révisions 3e EMC : les acteurs du jeu démocratique, l'opinion. Flip cards, QCM, vrai ou faux.">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révise EMC2">
+<meta name="format-detection" content="telephone=no">
+<title>Réviser EMC2 L'opinion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Même univers que H3. EMC2 : A en bleu, B en brique, C en violet.
+   Ancien commentaire : même univers que les applis H1, H2, G1, G2 : boîte à fiches bristol. Partie I en rouge brique, partie II en bleu. */
+:root{
+  --paper:#E8EBEE; --card:#FFFFFF; --ink:#18202C; --ink-2:#4F5B6B; --line:#CBD3DC;
+  --rule:#C9DAEE; --margin:#E6A3A3; --accent:#1E3A8A; --accent-ink:#FFFFFF; --gold:#A86A0C;
+  --ok:#15803D; --mid:#B45309; --ko:#B91C1C; --shadow:rgba(24,32,44,.12);
+  --c-a:#1D4ED8; --c-b:#9A3412; --c-c:#7E22CE; --k-dat:#A15C07; --k-def:#0F766E; --k-con:#BE185D; --c-met:#4D7C0F;
+  --f-display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10151C; --card:#19212B; --ink:#E7EBF0; --ink-2:#9DA9B8; --line:#2C3746;
+  --rule:#22334A; --margin:#5C2E2E; --accent:#9DB7FF; --accent-ink:#0E1626; --gold:#E3B252;
+  --ok:#4ADE80; --mid:#FBBF24; --ko:#F87171; --shadow:rgba(0,0,0,.45);
+  --c-a:#7EA6FF; --c-b:#FB923C; --c-c:#C084FC; --k-dat:#F0B429; --k-def:#2DD4BF; --k-con:#F472B6; --c-met:#A3E635;
+  color-scheme:dark}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:20px 56px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.muted{color:var(--ink-2)}
+
+/* ---------- Barre du haut ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.tab-h{font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1;padding:6px 10px 4px;border:2.5px solid var(--ink);border-radius:4px;letter-spacing:.02em}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-family:var(--f-display);font-weight:800;font-size:21px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.brand-txt>span{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase}
+.navbtns{display:flex;gap:8px}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.ghost:hover{border-color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.chip svg{color:var(--accent);flex:none}
+
+/* ---------- Tableau de bord ---------- */
+.dash{background:var(--card);border-radius:14px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--shadow);padding:20px;display:grid;gap:18px}
+.player{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lvl{width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:900;font-size:32px;line-height:1;position:relative}
+.lvl small{position:absolute;bottom:-8px;font-family:var(--f-mono);font-size:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--accent);border-radius:999px;padding:1px 7px;letter-spacing:.06em}
+.pinfo{flex:1;min-width:200px}
+.pname h2{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.xpbar{height:12px;border-radius:999px;background:var(--paper);overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:999px;transition:width .6s ease}
+.xptxt{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2);margin-top:4px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.stat b{display:block;font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--ink-2);line-height:1.25;display:block;margin-top:3px}
+.stat.ready b{color:var(--ok)}
+.stat.fire b{color:var(--mid)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 10px;flex-wrap:wrap}
+.sec-title h3{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.stepn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:17px;margin-right:10px;vertical-align:2px}
+
+/* Thèmes (parties du chapitre) */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:760px){.themes{grid-template-columns:1fr}}
+.theme{--c:var(--accent);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:7px;transition:border-color .15s,transform .15s}
+.theme:hover{transform:translateY(-1px)}
+.theme[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--card);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.theme[aria-pressed="false"]{opacity:.7}
+.th-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.th-ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:var(--card);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.theme[aria-pressed="true"] .th-ico{background:var(--c);color:var(--card)}
+.th-part{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:600}
+.th-name{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.th-sub{font-size:13.5px;color:var(--ink-2);line-height:1.3}
+.chk,.tchk{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.theme[aria-pressed="true"] .chk,.ty[aria-pressed="true"] .tchk{background:var(--c);border-color:var(--c)}
+.theme[aria-pressed="true"] .chk::after,.ty[aria-pressed="true"] .tchk::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--card);border-bottom:2.5px solid var(--card);transform:rotate(-45deg) translate(1px,-1px)}
+.th-meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mbar{height:6px;border-radius:999px;background:var(--paper);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--c);border-radius:999px}
+
+/* Types */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.types{grid-template-columns:1fr}}
+.ty{--c:var(--accent);display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.2;color:var(--ink-2)}
+.ty svg{flex:none;color:var(--c)}
+.ty span{flex:1}
+.ty b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink-2);background:var(--paper);border-radius:999px;padding:1px 8px}
+.ty[aria-pressed="true"]{border-color:var(--c);color:var(--ink);box-shadow:inset 0 0 0 1px var(--c);background:var(--card);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.ty[aria-pressed="false"]{opacity:.6;background:var(--paper)}
+
+/* Modes */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:700px){.modes{grid-template-columns:1fr}}
+.mode{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.mode h4{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.mode p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.4}
+.mode .tagt{justify-self:start;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1.5px solid var(--line);border-radius:999px;padding:1px 9px}
+.mode.exam{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);grid-column:1/-1}
+.veille{justify-self:start;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);border:1.5px solid var(--mid);border-radius:999px;padding:2px 10px}
+.relire{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--card);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.relire svg{flex:none;color:var(--accent)}
+.relire p{margin:0;font-size:15px;line-height:1.4}
+.relire .linkbtn{font-size:15px}
+.small-warn{font-size:12.5px!important;color:var(--mid)!important}
+.seg{display:flex;gap:4px;background:var(--paper);border-radius:999px;padding:3px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .12s}
+.go:hover{filter:brightness(1.08)}
+.go:active{transform:scale(.98)}
+.go.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.go[disabled]{opacity:.45;cursor:not-allowed}
+.review-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--mid);background:var(--card);background:color-mix(in srgb,var(--mid) 8%,var(--card))}
+.review-banner p{margin:0;font-size:14.5px;min-width:0}
+.review-banner .go{background:var(--mid);color:var(--card)}
+
+.how{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.how h3{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.how li{counter-increment:st;font-size:14.5px;line-height:1.4;display:grid;gap:4px;align-content:start;min-width:0}
+.how li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:17px}
+.how p{margin:12px 0 0;font-size:14px;color:var(--ink-2)}
+@media (max-width:640px){.how ol{grid-template-columns:1fr 1fr}}
+
+/* ---------- Session ---------- */
+.sess-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.sess-count{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.combo{font-family:var(--f-display);font-weight:900;font-size:19px;color:var(--mid);min-width:64px;text-align:right;letter-spacing:.02em}
+.combo.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+/* Carte qui se glisse */
+.swipe{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+.swipe.anim{transition:transform .32s cubic-bezier(.2,.75,.25,1)}
+.sstamp{position:absolute;bottom:26px;z-index:5;font-family:var(--f-display);font-weight:900;font-size:clamp(20px,4vw,28px);text-transform:uppercase;letter-spacing:.04em;padding:4px 12px;border:4px solid;border-radius:8px;opacity:0;pointer-events:none;background:var(--card)}
+.sstamp.ok{left:22px;color:var(--ok);border-color:var(--ok);transform:rotate(-12deg)}
+.sstamp.ko{right:22px;color:var(--ko);border-color:var(--ko);transform:rotate(12deg)}
+.stage{perspective:1600px}
+.flip{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.flip.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:14px;box-shadow:0 1px 0 var(--line),0 18px 40px -22px var(--shadow);min-height:330px;display:flex;flex-direction:column;overflow:hidden;--c:var(--accent)}
+.face.back{transform:rotateY(180deg)}
+.ruled{flex:1;display:flex;flex-direction:column;padding:22px 22px 18px 44px;position:relative;
+  background-image:linear-gradient(var(--card) 0 0),repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);
+  background-size:2px 100%,100% 100%;background-repeat:no-repeat;background-position:30px 0,0 6px}
+.ruled::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1.5px;background:var(--margin)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--c);background:var(--card);background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.ftag{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.fbox{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);display:flex;gap:3px;align-items:center}
+.fbox i{width:8px;height:8px;border-radius:2px;background:var(--line);display:inline-block}
+.fbox i.on{background:var(--c)}
+.qwrap{margin:auto 0;padding-block:14px}
+.qk{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--kc);margin-bottom:8px}
+.q{font-weight:700;font-size:clamp(22px,3.8vw,30px);line-height:1.28;text-wrap:balance}
+.q.qlong{font-size:clamp(20px,3.2vw,26px)}
+.hint{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);text-align:center;letter-spacing:.04em;margin-top:auto}
+.ans-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:600}
+.ans{font-weight:700;font-size:clamp(18px,2.9vw,23px);line-height:1.32;margin:4px 0 10px}
+.ans.big{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,7vw,50px);line-height:1;letter-spacing:.01em;margin:6px 0 12px;color:var(--c)}
+.det{font-size:15.5px;line-height:1.6;margin:0 0 10px;color:var(--ink)}
+.det ul{margin:4px 0;padding-left:20px}
+.plus{margin-top:auto;border-radius:10px;padding:10px 12px;background:var(--card);background:color-mix(in srgb,var(--k-dat) 8%,var(--card));border:1px solid color-mix(in srgb,var(--k-dat) 30%,var(--card));font-size:14.5px;line-height:1.5}
+.plus b.lab{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--k-dat);margin-bottom:2px}
+.qback{font-size:13.5px;color:var(--ink-2);margin:0 0 6px;font-style:italic}
+
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sbtns button{border:2px solid;background:var(--card);border-radius:12px;padding:12px 8px;font-family:var(--f-display);font-weight:800;font-size:clamp(17px,3.6vw,21px);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.05;transition:transform .1s;touch-action:manipulation}
+.sbtns button:active{transform:scale(.97)}
+.sb-ko{color:var(--ko);border-color:var(--ko)!important}
+.sb-ok{color:var(--ok);border-color:var(--ok)!important}
+.sb-ko:hover{background:color-mix(in srgb,var(--ko) 8%,var(--card))}
+.sb-ok:hover{background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.reveal{margin-top:12px;width:100%}
+.swipehint{text-align:center;font-size:13.5px;color:var(--ink-2);margin-top:10px}
+.keys{text-align:center;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);margin-top:8px}
+@media (hover:none){.keys{display:none}}
+#actions{position:sticky;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--paper) 70%,transparent);z-index:3}
+.xpfloat{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-family:var(--f-display);font-weight:900;font-size:38px;color:var(--gold);pointer-events:none;animation:xpf .9s ease forwards;z-index:30;text-shadow:0 2px 0 var(--card)}
+@keyframes xpf{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px)}}
+
+/* QCM */
+.qcm-opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.4;display:flex;gap:12px;align-items:flex-start;touch-action:manipulation}
+.opt .l{font-family:var(--f-mono);font-weight:600;width:26px;height:26px;flex:none;border-radius:6px;display:grid;place-items:center;background:var(--paper);font-size:13px}
+.opt:hover:not([disabled]){border-color:var(--ink-2)}
+.opt.good{border-color:var(--ok);background:var(--card);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.bad{border-color:var(--ko);background:var(--card);background:color-mix(in srgb,var(--ko) 10%,var(--card))}
+.opt.chosen{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.opt.chosen .l{background:var(--accent);color:var(--accent-ink)}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--card);border-left:5px solid var(--ok);font-size:15px}
+.feedback.ko{border-left-color:var(--ko)}
+.feedback b.v{display:block;font-family:var(--f-display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.timer{height:4px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.qsmall{font-size:clamp(19px,3vw,24px)!important}
+.qdef{font-weight:400;font-style:italic;font-size:clamp(17px,2.6vw,20px)!important;line-height:1.45}
+
+/* Saisie des dates */
+.yearin{font-family:var(--f-display);font-weight:900;font-size:44px;width:170px;text-align:center;letter-spacing:.06em;padding:6px 10px;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.yearin::placeholder{color:var(--line)}
+.datebox{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin-top:16px;flex-wrap:wrap}
+.datebox label{display:grid;gap:4px;justify-items:center}
+.datebox label span{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.datebox .din{width:96px}
+.msel{font:700 20px/1.2 var(--f-body);height:66px;min-width:170px;padding:0 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink)}
+@media (max-width:480px){.datebox .yearin{font-size:34px;width:130px}.datebox .din{width:80px}.msel{height:58px;min-width:150px;font-size:18px}}
+
+/* Associer date et événement (glisser-déposer) */
+.asso{display:grid;gap:8px;margin-top:14px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;--c:var(--accent)}
+.arow p{margin:0;font-weight:700;font-size:15.5px;line-height:1.3}
+.arow .tg{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:600}
+.arow.good{border-color:var(--ok)}.arow.bad{border-color:var(--ko)}
+@media (max-width:520px){.arow{grid-template-columns:1fr}}
+.fdrop{min-height:48px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;transition:border-color .15s,background .15s}
+.fdrop:empty::before{content:"Déposez ici";font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2)}
+.fdrop.hover,.bank.hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.fdrop .lbl{width:100%}
+.fdrop b{font-size:14.5px;line-height:1.25}
+.fcorr{display:block;font-size:13px;font-weight:700;color:var(--ko);line-height:1.3;margin-top:2px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;min-height:58px;margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;position:sticky;bottom:0;z-index:4;max-height:34vh;overflow-y:auto;box-shadow:0 -10px 24px -14px var(--shadow)}
+.bank:empty::before{content:attr(data-empty);color:var(--ink-2);font-size:14px;padding:6px}
+.lbl{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font-family:var(--f-mono);font-weight:600;font-size:13.5px;line-height:1.2;text-align:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.lbl.sel{background:var(--ink);color:var(--card)}
+.lbl.dragging{opacity:.3}
+.dragghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 24px var(--shadow);max-width:240px}
+.timeline{position:relative;margin-top:10px;padding-left:24px;display:grid;gap:10px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.tl{position:relative;font-size:15px;line-height:1.35}
+.tl::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c,var(--accent));border:2px solid var(--card)}
+.tl b{font-family:var(--f-mono);font-size:13px;margin-right:8px;color:var(--c)}
+
+/* Construire un plan */
+.idea{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;margin-top:8px}
+.idea p{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}
+.idea .why{display:block;font-size:13px;font-weight:700;color:var(--ko);margin-top:3px}
+.idea .why.okw{color:var(--ok)}
+.idea.right{border-color:var(--ok)}
+.idea.wrong{border-color:var(--ko)}
+.seg.cats{display:grid;width:100%;border-radius:12px;gap:4px}
+.seg.cats button{padding:7px 8px;font-size:13px;min-height:40px;border-radius:9px;line-height:1.15;touch-action:manipulation}
+.seg.cats button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.seg.cats button[disabled]{cursor:default}
+@media (max-width:520px){.seg.cats.c4{grid-template-columns:1fr 1fr!important}}
+.legend{display:grid;gap:3px;margin-top:8px}
+.legend div{font-weight:700;font-size:15px}
+.legend b{font-family:var(--f-mono);color:var(--c-met);margin-right:8px}
+.plan{display:grid;gap:8px;margin-top:2px}
+.plan>div{border-radius:8px;padding:8px 10px;background:var(--card);background:color-mix(in srgb,var(--c-met) 7%,var(--card));border:1px solid color-mix(in srgb,var(--c-met) 25%,var(--card));line-height:1.45}
+.plan>div b{display:block;font-size:.95em}
+.plan .pl-i{background:transparent;border-style:dashed}
+.plan .pl-p b{color:var(--c-met);text-transform:uppercase;letter-spacing:.02em}
+.plan ul{margin:2px 0 0;padding-left:18px}
+
+/* Choix d'un exercice */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.pickcard{--c:var(--accent);text-align:left;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;transition:border-color .15s,transform .15s}
+.pickcard:hover{border-color:var(--ink);border-left-color:var(--c);transform:translateY(-2px)}
+.pickcard .tg{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:600}
+.pickcard b{font-family:var(--f-display);font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.pickcard span{font-size:14px;color:var(--ink-2);line-height:1.4}
+.pickcard .best{color:var(--ok);font-family:var(--f-mono);font-size:12px;font-weight:600}
+
+/* Fin de session */
+.endcard{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 1px 0 var(--line),0 18px 40px -22px var(--shadow);display:grid;gap:16px}
+.endcard h2{font-family:var(--f-display);font-weight:900;font-size:clamp(30px,6vw,44px);text-transform:uppercase;line-height:1}
+.endstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.endstats{grid-template-columns:repeat(2,1fr)}}
+.endstats .stat b.k{color:var(--ko)} .endstats .stat b.o{color:var(--ok)} .endstats .stat b.x{color:var(--gold)}
+.miss{display:grid;gap:8px}
+.miss details{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;--c:var(--accent);background:var(--card)}
+.miss summary{cursor:pointer;font-weight:700;font-size:15px}
+.miss summary .ftag{margin-right:8px}
+.miss details p{margin:8px 0 0;font-size:15px}
+.miss details ul{margin:4px 0;padding-left:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .go{flex:1;min-width:180px}
+.h3s{font-family:var(--f-display);text-transform:uppercase;font-size:20px;margin-bottom:8px}
+.note20{font-size:clamp(56px,12vw,84px)!important;color:var(--accent)}
+.note20 small{font-size:.4em;color:var(--ink-2);margin-left:4px}
+
+/* Badges */
+.medal{width:88px;display:grid;justify-items:center;gap:6px;text-align:center}
+.medal .disc{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--gold) 55%,var(--card)),var(--gold));color:var(--card);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 3px var(--card),0 0 0 5px var(--gold)}
+.medal .disc svg{width:30px;height:30px}
+.medal span{font-size:12px;font-weight:700;line-height:1.2}
+.medal.locked .disc{background:var(--paper);color:var(--ink-2);box-shadow:inset 0 0 0 2px var(--line);opacity:.8}
+.medal.locked span{color:var(--ink-2);font-weight:400}
+.badge-strip{display:flex;gap:10px;flex-wrap:wrap}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bitem{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.bitem .medal{width:auto}
+.bitem .medal .disc{width:52px;height:52px}
+.bitem .medal .disc svg{width:24px;height:24px}
+.bitem b{display:block;font-size:15px}
+.bitem p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.35}
+.bitem.locked b{color:var(--ink-2)}
+.bilan{background:var(--card);border-radius:14px;padding:20px;border:2px solid var(--ink);display:grid;gap:12px;position:relative;overflow:hidden}
+.bilan .stamp{position:absolute;right:14px;top:14px;transform:rotate(8deg);border:3px solid var(--ok);color:var(--ok);font-family:var(--f-display);font-weight:900;font-size:18px;text-transform:uppercase;padding:2px 10px;border-radius:6px;letter-spacing:.04em}
+.bilan h2{font-family:var(--f-display);font-weight:900;font-size:28px;text-transform:uppercase;padding-right:120px}
+.tbars{display:grid;gap:7px}
+.tbar{display:grid;grid-template-columns:190px 1fr 50px;gap:10px;align-items:center;font-size:14px;--c:var(--accent)}
+.tbar .mbar{height:9px}
+.tbar b{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.tbar{grid-template-columns:120px 1fr 44px;font-size:13px}}
+.bh{margin:6px 0 0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.listh{margin:14px 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.danger{background:none;border:1.5px solid var(--ko);color:var(--ko);border-radius:8px;padding:7px 12px;font-weight:700;font-size:13.5px}
+.confirm-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+
+/* Toast et confettis */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(160%);background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 16px 12px 12px;display:flex;align-items:center;gap:12px;z-index:40;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);box-shadow:0 12px 30px -10px var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .medal{width:auto}
+.toast .medal .disc{width:46px;height:46px;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--gold)}
+.toast .medal .disc svg{width:22px;height:22px}
+.toast small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.toast b{font-size:16px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:35}
+.foot{margin-top:34px;font-size:12.5px;color:var(--ink-2);text-align:center;font-family:var(--f-mono)}
+.fade-in{animation:fin .3s ease}
+@keyframes fin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+button,.opt,.theme{-webkit-tap-highlight-color:transparent}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .flip{transform:none!important}
+  .face.back{transform:none}
+  .flip .face.back{visibility:hidden}
+  .flip.flipped .face.front{visibility:hidden}
+  .flip.flipped .face.back{visibility:visible}
+}
+@media (max-height:520px){
+  .face{min-height:210px}
+  .qwrap{padding-block:6px}
+  .ruled{padding-top:12px;padding-bottom:10px}
+  .wrap{padding-block:10px 30px}
+}
+.ty .tchk{flex:none}
+/* Vrai ou faux */
+.vfbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.vfbtns button{border:2.5px solid;background:var(--card);border-radius:12px;padding:16px 8px;font-family:var(--f-display);font-weight:900;font-size:clamp(22px,4.5vw,30px);text-transform:uppercase;letter-spacing:.04em;touch-action:manipulation;transition:transform .1s}
+.vfbtns button:active{transform:scale(.97)}
+.vfbtns .bv{color:var(--ok);border-color:var(--ok)}
+.vfbtns .bf{color:var(--ko);border-color:var(--ko)}
+.vfbtns button.picked{color:var(--card)}
+.vfbtns .bv.picked{background:var(--ok)} .vfbtns .bf.picked{background:var(--ko)}
+.vfbtns button[disabled]{cursor:default}
+.vfbtns button[disabled]:not(.picked){opacity:.45}
+.asso-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.asso-pick{grid-template-columns:1fr}}
+.quote{font-style:italic;border-left:4px solid var(--k-dat);padding:4px 0 4px 10px;margin:6px 0}
+.pairs{display:grid;gap:6px;margin-top:8px}
+.pairs div{font-size:14.5px;line-height:1.4}
+.pairs b{color:var(--c,var(--accent))}
+</style>
+</head>
+<body>
+<script>
+/* Adresse du récepteur Google Sheets (statistiques anonymes, partagé par toutes les applis) */
+window.H3_STATS_URL = "https://script.google.com/macros/s/AKfycbyyIpY59EXu05C_mLzop50w94Vpw6fELQXTQHtWFP5DZQ3N7KXNg0njtVo8RPXj_DIG/exec";
+</script>
+<main class="wrap" id="app" aria-live="polite"></main>
+<noscript><p style="padding:16px">Activez JavaScript pour utiliser l'application de révision.</p></noscript>
+<script>
+/* =========================================================
+   CONTENU DU CHAPITRE EMC2 (3e) : à modifier ici
+   ========================================================= */
+const THEMES = {
+  op: {label:"L'opinion", part:"EMC2", short:"Opinion", color:"var(--accent)", icon:"chart"}
+};
+const TYPES = {
+  dat: {label:"Textes et dates", short:"Texte",        color:"var(--k-dat)", icon:"scale"},
+  def: {label:"Définitions",     short:"Définition",   color:"var(--k-def)", icon:"book"},
+  con: {label:"Connaissances",   short:"Connaissance", color:"var(--k-con)", icon:"bulb"}
+};
+
+/* TEXTES ET DATES : w = la date à savoir, e = le texte ou l'événement, key = pour classer (AAAA-MM-JJ),
+   per = 1 pour une période, d = corrigé détaillé,
+   q et a = question et réponse propres à la carte (sinon : « Donnez la date ») */
+const DATES = [
+{id:"t1",t:"op",w:"1789",key:"1789-08-26",e:"Déclaration des droits de l'homme et du citoyen (articles 10 et 11) : liberté d'opinion et d'expression",d:"Adoptée le 26 août 1789. Elle fait partie de notre Constitution : elle garantit le droit de chacun d'exprimer publiquement ses opinions."},
+{id:"t2",t:"op",per:1,w:"2019-2020",key:"2019-10-04",e:"Convention citoyenne pour le climat",q:"Donnez un exemple de démocratie délibérative",a:"La Convention citoyenne pour le climat (2019-2020)",d:"150 citoyens tirés au sort, réunis à la demande du Président de la République, font 149 propositions pour lutter contre le réchauffement climatique : un exemple de démocratie délibérative."},
+{id:"t3",t:"op",w:"1881",key:"1881-07-29",e:"Loi sur la liberté de la presse",d:"Loi du 29 juillet 1881 : on peut publier un journal librement, sans autorisation ni censure. Mais elle punit les abus : diffamation, injure, appel à la haine."},
+{id:"t4",t:"op",w:"2018",key:"2018-12-22",e:"Loi contre la manipulation de l'information",d:"Elle permet de lutter contre les fausses informations diffusées massivement, notamment en période d'élections."},
+{id:"t6",t:"op",w:"21 mars 2022",key:"2022-03-21",e:"Loi visant à améliorer la protection des lanceurs d'alerte",d:"Elle protège mieux les lanceurs d'alerte contre les sanctions et le licenciement. Ce n'est pas le cas dans tous les pays."}
+];
+
+/* DÉFINITIONS : w = le mot, a = la définition, d = précision ou exemple,
+   cours:1 = définition de la leçon (encadré « Les mots importants ») */
+const DEFS = [
+{id:"d1",t:"op",cours:1,w:"Opinion publique",a:"Ensemble des opinions d'une population.",d:"Elle est mesurée au moyen de sondages."},
+{id:"d2",t:"op",cours:1,w:"Sondage d'opinion",a:"Enquête statistique commandée par des acteurs politiques, des médias…, dont l'objectif est de connaître ce que pense une population donnée, à partir de l'étude d'un échantillon représentatif de cette population.",d:"Les sondages sont réalisés par des instituts spécialisés."},
+{id:"d4",t:"op",cours:1,w:"Démocratie délibérative",a:"Participation des citoyens au débat public, à la demande d'acteurs politiques, en vue de prendre des décisions qui renforcent la démocratie.",d:"Exemple : la Convention citoyenne pour le climat (2019-2020)."},
+{id:"d6",t:"op",w:"Convention citoyenne",a:"Assemblée de citoyens tirés au sort, chargés de s'informer, de débattre d'un sujet et de faire des propositions aux dirigeants."},
+{id:"d7",t:"op",w:"Médias",a:"Moyens d'expression et de communication : presse, radio, télévision, internet…",d:"Ils sont essentiels en démocratie."},
+{id:"d8",t:"op",w:"Pluralisme des médias",a:"Existence de nombreux médias différents et indépendants, qui permet aux citoyens de forger leur propre opinion.",d:"Pas de pluralisme = un seul point de vue, comme dans les dictatures."},
+{id:"d9",t:"op",cours:1,w:"Désinformation",a:"Diffusion délibérée d'informations fausses, inexactes ou trompeuses dans le but de nuire (tromper, manipuler).",d:"Elle circule beaucoup sur les réseaux sociaux."},
+{id:"d10",t:"op",w:"Fake news (infox)",a:"Fausse information diffusée volontairement pour tromper, souvent sur les réseaux sociaux.",d:"« Infox » est le mot français recommandé."},
+{id:"d11",t:"op",cours:1,w:"Complotisme",a:"Attribuer sans preuve l'origine d'un événement historique, d'un fait d'actualité, reconnus vrais, à un complot inavouable. Attitude qui porte atteinte à la liberté d'expression.",d:"Le complotisme fait croire sans preuve et manipule l'opinion."},
+{id:"d14",t:"op",w:"Réseaux sociaux",a:"Sites et applications qui créent des liens à distance entre les individus par le partage d'informations en temps réel."},
+{id:"d18",t:"op",w:"Lanceur d'alerte",a:"Personne qui prend des risques pour informer publiquement sur des faits qu'elle juge répréhensibles, contraires à l'intérêt général.",d:"En France, la loi du 21 mars 2022 améliore leur protection."},
+{id:"d19",t:"op",w:"Intérêt général",a:"Ce qui est bon pour l'ensemble de la société, et pas seulement pour quelques personnes."}
+];
+
+/* CONNAISSANCES : q = question, a = réponse, d = corrigé détaillé, p = pour aller plus loin,
+   s = bonne réponse courte (QCM), x = 3 mauvaises réponses (QCM) */
+const CONS = [
+{id:"k1",t:"op",q:"Quel texte garantit le droit de s'exprimer <b>publiquement</b> ?",a:"La Déclaration des droits de l'homme et du citoyen de 1789 (articles 10 et 11).",d:"C'est ce droit qui fonde la <b>démocratie d'opinion</b>.",s:"La Déclaration des droits de l'homme et du citoyen (1789)",x:["La loi contre la manipulation de l'information (2018)","La loi sur les lanceurs d'alerte (2022)","Le Code de la route"]},
+{id:"k5",t:"op",q:"Comment mesure-t-on l'<b>opinion publique</b> ?",a:"Avec des sondages réalisés par des instituts spécialisés, auprès d'un échantillon représentatif de la population.",d:"On interroge par exemple 1 000 personnes qui ressemblent, en petit, à toute la population.",p:"Les sondages sont commandés par des médias, des partis politiques, des entreprises…",s:"Par des sondages, auprès d'un échantillon représentatif",x:["En interrogeant toute la population","Par un référendum chaque mois","En comptant les « likes » sur les réseaux sociaux"]},
+{id:"k6",t:"op",q:"Pourquoi faut-il utiliser les sondages <b>avec précaution</b> ?",a:"Ce ne sont que des estimations : lors d'une élection, le vote réel peut être différent du sondage.",d:"Les électeurs peuvent changer d'avis ou ne pas aller voter. Un sondage peut aussi influencer l'opinion.",p:"En 2002, les sondages n'avaient pas prévu la présence de Jean-Marie Le Pen au second tour de l'élection présidentielle.",s:"Ce sont des estimations : le vote réel peut être différent",x:["Ils sont toujours faux","Ils sont interdits en France","Ils donnent exactement le résultat de l'élection"]},
+{id:"k7",t:"op",q:"Qu'est-ce que la <b>Convention citoyenne pour le climat</b> ?",a:"150 citoyens tirés au sort, réunis en 2019-2020 à la demande du Président de la République, pour proposer des mesures contre le réchauffement climatique.",d:"Ils ont écouté des experts, débattu, puis fait 149 propositions au gouvernement.",p:"Une partie de ces propositions a été reprise dans la loi « Climat et résilience » (2021).",s:"150 citoyens tirés au sort qui proposent des mesures pour le climat",x:["150 députés élus pour voter une loi sur le climat","Une manifestation de jeunes pour le climat","Un sondage sur le climat"]},
+{id:"k8",t:"op",q:"Pourquoi parle-t-on de <b>démocratie délibérative</b> ?",a:"Des citoyens ordinaires s'informent, débattent et font des propositions aux dirigeants : ils participent aux décisions, en dehors des élections.",d:"Elle complète la démocratie représentative, où les citoyens élisent des représentants.",p:"Autre exemple : la Convention citoyenne sur la fin de vie (2022-2023).",s:"Des citoyens débattent et font des propositions aux dirigeants",x:["Les citoyens votent uniquement aux élections","Le Président décide seul","Les sondages remplacent les élections"]},
+{id:"k9",t:"op",q:"Quel est le rôle des <b>médias</b> en démocratie ?",a:"Ce sont des moyens d'expression et de communication essentiels : ils informent les citoyens pour qu'ils forgent leur opinion.",d:"Ils permettent aussi de débattre et de surveiller ceux qui gouvernent.",p:"On appelle parfois la presse le « quatrième pouvoir ».",s:"Informer les citoyens pour qu'ils forgent leur opinion",x:["Dire aux citoyens pour qui voter","Faire les lois","Remplacer les élections"]},
+{id:"k10",t:"op",q:"Pourquoi le <b>pluralisme</b> des médias est-il important ?",a:"Avoir des médias nombreux et variés permet aux citoyens de comparer les points de vue et de forger leur propre opinion.",d:"Dans une dictature, les médias sont contrôlés par le pouvoir : il n'y a pas de pluralisme.",p:"En France, l'Arcom veille au pluralisme à la télévision et à la radio.",s:"Il permet de comparer les points de vue et de se forger sa propre opinion",x:["Il permet d'avoir une seule version officielle","Il oblige tous les médias à dire la même chose","Il sert à interdire certains journaux"]},
+{id:"k11",t:"op",q:"Que garantit la <b>loi de 1881</b> sur la liberté de la presse ?",a:"On peut publier un journal librement, sans autorisation et sans censure. Mais les abus (diffamation, injure) sont punis.",d:"Elle applique l'article 11 de la Déclaration de 1789.",s:"Publier librement, sans autorisation ni censure, mais en punissant les abus",x:["Le contrôle des journaux par le gouvernement","L'interdiction des journaux d'opposition","La fin de tous les journaux papier"]},
+{id:"k12",t:"op",q:"À quelles conditions une information est-elle <b>fiable</b> ?",a:"Elle doit être exacte : les sources sont vérifiées et le journaliste travaille sans pressions.",d:"Un journaliste recoupe ses informations : il vérifie auprès de plusieurs sources.",s:"Les sources sont vérifiées et il n'y a pas de pressions",x:["Elle a été partagée de nombreuses fois","Elle est publiée par un influenceur connu","Elle est très choquante"]},
+{id:"k13",t:"op",q:"Pourquoi la <b>désinformation</b> circule-t-elle facilement sur les réseaux sociaux ?",a:"Les informations y sont partagées en temps réel, souvent sans vérification ; fake news et complotisme s'y répandent vite.",d:"Les <b>algorithmes</b> mettent en avant les contenus qui font réagir, même s'ils sont faux.",s:"Les informations y sont partagées très vite, sans vérification",x:["Les réseaux sociaux vérifient toutes les informations","Seuls les journalistes peuvent y publier","Ils sont interdits en France"]},
+{id:"k14",t:"op",q:"L'<b>intelligence artificielle</b> : une aide ou un danger pour l'information ?",a:"Les deux : grâce à leurs algorithmes, les IA donnent accès à une multitude d'informations, mais elles peuvent se tromper.",d:"Une IA peut aussi fabriquer de fausses images, de fausses vidéos ou de faux sons très réalistes.",p:"Ces faux contenus réalistes s'appellent des « hypertrucages » (deepfakes, en anglais).",s:"Elle donne accès à beaucoup d'informations, mais elle peut se tromper",x:["Elle ne se trompe jamais","Elle ne peut pas produire de fausses images","Elle est interdite en France"]},
+{id:"k15",t:"op",q:"Comment <b>décrypter</b> une information ?",a:"Faire preuve d'esprit critique : rechercher la source (qui ? quand ?), comparer avec d'autres médias, se méfier des titres choc.",d:"<ul><li>Qui a publié l'information ? Est-ce un média connu ?</li><li>D'autres médias fiables en parlent-ils ?</li><li>La photo est-elle récente, ou sortie de son contexte ?</li></ul>",s:"Rechercher la source et la comparer avec d'autres médias",x:["La partager tout de suite à ses amis","Croire tout ce qui a beaucoup de « likes »","Lire seulement le titre"]},
+{id:"k16",t:"op",q:"Que permet la <b>loi contre la manipulation de l'information</b> (2018) ?",a:"Lutter contre les fausses informations diffusées massivement, notamment pendant les élections : un juge peut les faire retirer rapidement.",d:"Dans les 3 mois avant une élection nationale, le juge doit décider en 48 heures. Les plateformes doivent aussi être plus transparentes.",s:"Faire retirer rapidement les fausses informations, surtout pendant les élections",x:["Interdire les réseaux sociaux","Interdire les sondages","Protéger les lanceurs d'alerte"]},
+{id:"k17",t:"op",q:"Comment les réseaux sociaux ont-ils changé le <b>débat public</b> ?",a:"Ils ont ouvert le débat public sur les grands sujets de société : chacun peut s'exprimer, réagir et partager.",d:"Ce débat peut donner lieu à des mobilisations, très rapides grâce aux mots-dièses (hashtags).",s:"Ils l'ont ouvert à tous sur les grands sujets de société",x:["Ils ont supprimé le débat public","Ils réservent le débat aux élus","Ils ont remplacé le vote"]},
+{id:"k20",t:"op",q:"Que fait un <b>lanceur d'alerte</b> ?",a:"Il informe publiquement sur des faits qu'il juge répréhensibles, contraires à l'intérêt général, en prenant des risques.",d:"Ses alertes prennent une ampleur inédite auprès de l'opinion publique, grâce aux médias et aux réseaux sociaux.",p:"Exemples : Irène Frachon, médecin, révèle le scandale du médicament Mediator (2010) ; Edward Snowden révèle la surveillance de masse des services secrets américains (2013).",s:"Il révèle des faits contraires à l'intérêt général, en prenant des risques",x:["Il diffuse des fausses informations","Il organise des sondages","Il défend son intérêt personnel"]},
+{id:"k21",t:"op",q:"Quels <b>risques</b> prennent les lanceurs d'alerte ?",a:"Ils peuvent être licenciés, poursuivis en justice, menacés, ou devoir quitter leur pays.",d:"C'est pourquoi la loi doit les protéger.",p:"Edward Snowden a dû fuir les États-Unis.",s:"Licenciement, procès, menaces, exil",x:["Aucun risque : ils sont toujours félicités","Seulement une amende de stationnement","Ils risquent de devenir célèbres sans conséquence"]},
+{id:"k22",t:"op",q:"Que change la <b>loi du 21 mars 2022</b> ?",a:"Elle améliore la protection des lanceurs d'alerte en France : ils ne peuvent pas être sanctionnés ou licenciés pour leur alerte.",d:"Leur identité reste confidentielle, et les personnes qui les aident sont aussi protégées.",p:"Ce n'est pas le cas dans tous les pays : dans les dictatures, les lanceurs d'alerte risquent la prison.",s:"Elle protège mieux les lanceurs d'alerte contre les sanctions",x:["Elle interdit les lanceurs d'alerte","Elle crée la Convention citoyenne","Elle garantit la liberté de la presse"]}
+];
+
+/* VRAI OU FAUX : s = affirmation, v = true si vrai, e = explication */
+const VF = [
+{id:"v1",t:"op",s:"Un sondage interroge toute la population française.",v:false,e:"Il interroge un échantillon représentatif, souvent environ 1 000 personnes."},
+{id:"v2",t:"op",s:"Un sondage annonce toujours le résultat exact d'une élection.",v:false,e:"Ce n'est qu'une estimation : le vote réel peut être différent."},
+{id:"v3",t:"op",s:"En France, on peut exprimer ses opinions si cela ne trouble pas l'ordre public.",v:true,e:"C'est l'article 10 de la Déclaration des droits de l'homme et du citoyen (1789)."},
+{id:"v5",t:"op",s:"La liberté d'expression permet de tout dire, même d'insulter ou d'appeler à la haine.",v:false,e:"La loi punit les abus : injure, diffamation, appel à la haine (article 11 de la Déclaration de 1789)."},
+{id:"v6",t:"op",s:"L'opinion publique est l'ensemble des opinions d'une population.",v:true,e:"C'est la définition à connaître."},
+{id:"v7",t:"op",s:"Une information partagée des milliers de fois est forcément vraie.",v:false,e:"Une fausse information peut être très partagée. Il faut vérifier la source."},
+{id:"v8",t:"op",s:"Une intelligence artificielle peut se tromper.",v:true,e:"Elle donne accès à beaucoup d'informations, mais elle peut se tromper : il faut vérifier."},
+{id:"v9",t:"op",s:"Le pluralisme des médias aide les citoyens à se forger leur propre opinion.",v:true,e:"Des médias variés permettent de comparer les points de vue."},
+{id:"v10",t:"op",s:"Le complotisme s'appuie sur des preuves solides.",v:false,e:"Le complotisme accuse sans preuve un complot caché d'être à l'origine d'un événement."},
+{id:"v11",t:"op",s:"Rechercher la source d'une information est un réflexe d'esprit critique.",v:true,e:"Qui a publié ? Quand ? D'autres médias fiables en parlent-ils ?"},
+{id:"v12",t:"op",s:"Depuis 1881, un journal doit demander l'autorisation du gouvernement pour paraître.",v:false,e:"Au contraire : la loi de 1881 garantit la liberté de la presse, sans autorisation ni censure."},
+{id:"v13",t:"op",s:"Une vraie photo peut servir à désinformer si elle est sortie de son contexte.",v:true,e:"Une photo ancienne ou prise ailleurs peut être présentée comme une preuve d'un autre événement."},
+{id:"v16",t:"op",s:"Un lanceur d'alerte agit pour son intérêt personnel.",v:false,e:"Il agit pour l'intérêt général, en révélant des faits répréhensibles."},
+{id:"v17",t:"op",s:"En France, une loi de 2022 améliore la protection des lanceurs d'alerte.",v:true,e:"C'est la loi du 21 mars 2022."},
+{id:"v18",t:"op",s:"Les lanceurs d'alerte sont protégés de la même façon dans tous les pays.",v:false,e:"Ce n'est pas le cas dans tous les pays : certains risquent la prison."}
+];
+
+const BADGES = [
+  {id:"first",   name:"Premières fiches",    desc:"Réviser 10 cartes.",                                   icon:"feather"},
+  {id:"streak5", name:"En série",            desc:"Glisser 5 cartes « Je sais » d'affilée.",               icon:"bolt"},
+  {id:"comeback",name:"Persévérant",         desc:"Retenir 5 cartes que vous ne saviez pas.",              icon:"loop"},
+  {id:"intox",   name:"Détecteur d'intox",   desc:"Faire un « Vrai ou faux » sans aucune erreur.",         icon:"eye"},
+  {id:"master",  name:"Citoyen éclairé",     desc:"Maîtriser 80 % des cartes de tout le chapitre.",        icon:"check"}
+];
+const LEVELS = [
+  [0,"Je découvre le chapitre"],[.15,"Citoyen en herbe"],[.4,"Citoyen informé"],
+  [.65,"Prêt pour l'évaluation"],[.85,"Esprit critique affûté"],[.98,"Citoyen éclairé"]
+];
+
+(function(){
+"use strict";
+const KEY = "emc2-opinion-3e-v1";
+const TH = Object.keys(THEMES), TY = Object.keys(TYPES);
+const $ = s => document.querySelector(s);
+const app = $("#app");
+
+/* Toutes les cartes : textes et dates, définitions, connaissances */
+const CARDS = DATES.map(x => Object.assign({ty:"dat"}, x))
+  .concat(DEFS.map(x => Object.assign({ty:"def"}, x)), CONS.map(x => Object.assign({ty:"con"}, x)));
+const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+
+/* ---------- Sauvegarde ---------- */
+function fresh(){ return {xp:0, cards:{}, badges:{}, days:[], reviewed:0, bestStreak:0, comeback:0, sel:["op"], types:["dat","def","con"], size:20, best:{}}; }
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch(e) {}
+S.sel = TH.slice(); S.types = TY.slice(); S.best = S.best || {};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+/* ---------- Outils ---------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const box = id => (S.cards[id] || {}).b || 0;
+const cardScore = id => { const b = box(id); return b <= 1 ? 0 : b === 2 ? .4 : b === 3 ? .7 : 1; };
+const mastery = list => list.length ? list.reduce((s, c) => s + cardScore(c.id), 0) / list.length : 0;
+const inTheme = t => CARDS.filter(c => c.t === t);
+const inType = k => CARDS.filter(c => c.ty === k);
+const pct = x => Math.round(x * 100);
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const today = () => ymd(new Date());
+const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); };
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const strip = s => String(s).replace(/<[^>]+>/g, "");
+const tagOf = c => TYPES[c.ty].short;
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const selTh = () => S.sel.length ? S.sel : TH;
+function keepScroll(fn){ const y = window.scrollY; fn(); window.scrollTo(0, y); }
+
+function level(){
+  const m = mastery(CARDS);
+  let i = 0; for (let k = 0; k < LEVELS.length; k++) if (m >= LEVELS[k][0]) i = k;
+  if (i > (S.lvl || 0)) { S.lvl = i; save(); }
+  i = Math.max(i, S.lvl || 0);
+  const cur = LEVELS[i][0], next = LEVELS[i + 1] ? LEVELS[i + 1][0] : null;
+  return {n:i + 1, name:LEVELS[i][1], next, p: next ? Math.max(0, Math.min(1, (m - cur) / (next - cur))) : 1};
+}
+function dayStreak(){
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  while (set.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function markDay(){ const t = today(); if (!S.days.includes(t)) S.days.push(t); }
+const dueIds = () => CARDS.filter(c => { const r = S.cards[c.id]; if (!r) return false; return r.due ? r.due <= today() : r.b === 1; }).map(c => c.id);
+
+/* ---------- Icônes ---------- */
+const P = {
+  chart:'<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7"/><rect x="11" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/>',
+  news:'<rect x="3" y="5" width="14" height="15" rx="2"/><path d="M17 9h3v9a2 2 0 0 1-2 2M7 9h6M7 13h6M7 16h4"/>',
+  mega:'<path d="M3 10v4h4l6 4V6l-6 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  scale:'<path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  feather:'<path d="M20 4c-6 0-11 4-12 11l-4 5"/><path d="M8 15c5 0 9-3 10-8M14 9l-6 6"/>',
+  bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  loop:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  vf:'<path d="m3 12 3 3 5-6"/><path d="m14 9 7 7M21 9l-7 7"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  flip:'<path d="M4 7h11a5 5 0 0 1 0 10H9"/><path d="m8 3-4 4 4 4"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3h8l-2 5h-4z"/>',
+  pin:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.8-5.5 7-5.5s6 1.9 7 5.5"/>'
+};
+const ico = (n, sz) => `<svg viewBox="0 0 24 24" width="${sz||20}" height="${sz||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||""}</svg>`;
+const medal = (b, locked) => `<div class="medal${locked ? " locked" : ""}"><div class="disc">${ico(b.icon, 30)}</div></div>`;
+
+/* ---------- Badges, XP, confettis ---------- */
+function checkBadges(ctx){
+  ctx = ctx || {};
+  const got = [];
+  const give = id => { const bd = BADGES.find(b => b.id === id); if (bd && !S.badges[id]) { S.badges[id] = today(); got.push(bd); } };
+  if (S.reviewed >= 10) give("first");
+  if (S.bestStreak >= 5) give("streak5");
+  if (S.comeback >= 5) give("comeback");
+  if (ctx.intox) give("intox");
+  if (mastery(CARDS) >= .8) give("master");
+  if (got.length) { save(); got.forEach((b, i) => setTimeout(() => toast(b), i * 2600)); }
+}
+let toastEl;
+function toast(b){
+  if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+  toastEl.innerHTML = medal(b) + `<div><small>Badge débloqué</small><b>${esc(b.name)}</b></div>`;
+  typo(toastEl);
+  requestAnimationFrame(() => toastEl.classList.add("show"));
+  confetti();
+  clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2300);
+}
+function confetti(){
+  if (reduced()) return;
+  let c = $("#confetti"); if (!c) { c = document.createElement("canvas"); c.id = "confetti"; document.body.appendChild(c); }
+  const ctx = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight;
+  const cols = ["#1D4ED8", "#FFFFFF", "#DC2626", "#E3B252", "#7E22CE"];
+  const ps = Array.from({length:90}, () => ({x:W/2 + (Math.random()-.5)*80, y:H*.75, vx:(Math.random()-.5)*12, vy:-Math.random()*14-6, r:Math.random()*6+3, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6, s:(Math.random()-.5)*.3}));
+  let f = 0;
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .42; p.vx *= .99; p.a += p.s; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.strokeStyle = "rgba(0,0,0,.15)"; ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.strokeRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+    if (++f < 110) requestAnimationFrame(tick); else ctx.clearRect(0,0,W,H);
+  })();
+}
+function addXP(n){
+  S.xp += n; if (n <= 0) return;
+  const el = document.createElement("div"); el.className = "xpfloat"; el.textContent = "+" + n + " XP";
+  document.body.appendChild(el); setTimeout(() => el.remove(), 950);
+}
+
+/* ---------- Statistiques anonymes (aucune donnée personnelle) ---------- */
+function track(name){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "emc2-3e-" + name, title: name, event: true}); } catch(e) {} }
+const APP_NAME = "Réviser 3e EMC2";
+const STATS_URL = window.H3_STATS_URL || "";
+function deviceType(){
+  try { const touch = matchMedia("(pointer: coarse)").matches; if (!touch) return "ordinateur"; return Math.min(screen.width, screen.height) < 600 ? "téléphone" : "tablette"; } catch(e) { return ""; }
+}
+function reportVisit(){
+  try {
+    if (!STATS_URL || navigator.webdriver) return;
+    const send = () => {
+      ["pointerdown", "keydown", "touchstart"].forEach(ev => removeEventListener(ev, send, true));
+      try { if (sessionStorage.getItem("emc2-3e-visite")) return; sessionStorage.setItem("emc2-3e-visite", "1"); } catch(e) {}
+      fetch(STATS_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({type:"visite", app:APP_NAME, appareil:deviceType()})}).catch(() => {});
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, send, {capture:true, passive:true}));
+  } catch(e) {}
+}
+function report(mode){
+  try {
+    if (!STATS_URL || navigator.webdriver) return;
+    fetch(STATS_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({app:APP_NAME, mode})}).catch(() => {});
+  } catch(e) {}
+}
+
+/* ---------- Typographie française : espace insécable avant : ; ! ? » et après « ---------- */
+const NB = " ";
+function typo(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const v = n.nodeValue;
+    const nv = v.replace(/ ([:;!?»])/g, NB + "$1").replace(/« /g, "«" + NB).replace(/(\d) %/g, "$1" + NB + "%").replace(/(\d) (\d{3})/g, "$1" + NB + "$2");
+    if (nv !== v) n.nodeValue = nv;
+  }
+}
+new MutationObserver(() => typo(app)).observe(app, {childList:true, subtree:true});
+
+/* ---------- Répétition espacée : carte non sue à J+1, puis J+3, puis J+7 ---------- */
+function grade(id, ok){
+  const rec = S.cards[id] || (S.cards[id] = {b:0, ok:0, ko:0});
+  if (ok) {
+    if (rec.f) { S.comeback++; rec.f = false; }
+    if (rec.st && rec.st < 3) { const d = new Date(); d.setDate(d.getDate() + (rec.st === 1 ? 3 : 7)); rec.due = ymd(d); rec.st++; }
+    else { delete rec.due; rec.st = 0; }
+    rec.b = Math.min(5, Math.max(rec.b, 1) + 1); rec.ok++;
+  } else {
+    rec.b = 1; rec.ko++; rec.f = true; rec.due = tomorrow(); rec.st = 1;
+  }
+  rec.last = Date.now();
+  S.reviewed++; markDay();
+}
+function pool(){ return CARDS.filter(c => S.sel.includes(c.t) && S.types.includes(c.ty)); }
+function pick(list, n){
+  const now = Date.now();
+  return list.map(c => {
+    const r = S.cards[c.id]; const b = r ? r.b : 0;
+    let pr = b === 0 ? 1.3 : b === 1 ? 0 : b; // les cartes non sues d'abord, puis les nouvelles
+    if (r && r.last && now - r.last < 8 * 60 * 1000) pr += 1.5;
+    return {c, pr: pr + Math.random() * 1.2};
+  }).sort((a, b) => a.pr - b.pr).slice(0, n).map(x => x.c);
+}
+
+/* ---------- Questions à choix multiples ---------- */
+function makeQ(c){
+  let prompt, good, cands, small = false;
+  if (c.ty === "dat" && c.q) {
+    prompt = esc(c.q); good = c.a; small = true;
+    cands = ["Le vote d'une loi par les députés", "Un sondage d'opinion commandé par un média", "L'élection du Président de la République au suffrage universel"];
+  } else if (c.ty === "dat") {
+    if (Math.random() < .4) { prompt = `Quel texte ou quel événement ? <b>${esc(c.w)}</b>`; good = c.e; cands = DATES.filter(o => o.id !== c.id).map(o => o.e); small = true; }
+    else { prompt = `Quelle est la date ? <b>${esc(c.e)}</b>`; good = c.w; cands = DATES.filter(o => o.id !== c.id).map(o => o.w); }
+  } else if (c.ty === "con") {
+    prompt = c.q; good = c.s; cands = c.x.slice(); small = true;
+  } else {
+    const rev = Math.random() < .5;
+    const same = DEFS.filter(o => o.id !== c.id && o.t === c.t), other = DEFS.filter(o => o.id !== c.id && o.t !== c.t);
+    const src = shuffle(same).slice(0, 6).concat(shuffle(other).slice(0, 2));
+    if (rev) { prompt = `Quel mot correspond à cette définition ?<br><span class="qdef">« ${esc(c.a)} »</span>`; good = c.w; cands = src.map(o => o.w); }
+    else { prompt = `Quelle est la bonne définition ? <b>${esc(c.w)}</b>`; good = c.a; cands = src.map(o => o.a); small = true; }
+  }
+  const wrong = shuffle([...new Set(cands)].filter(x => x !== good)).slice(0, 3);
+  return {c, prompt, good, opts: shuffle([good].concat(wrong)), small};
+}
+
+/* =========================================================
+   ACCUEIL
+   ========================================================= */
+let view = "home", confirmReset = false;
+function home(){
+  view = "home"; stopTimer();
+  const lv = level(), g = mastery(CARDS);
+  const acquired = CARDS.filter(c => box(c.id) >= 3).length;
+  const due = dueIds().length, nb = Object.keys(S.badges).length;
+  const p = pool(), none = !S.sel.length, noType = !S.types.length;
+  const sizes = [10, 20, 40, "Tout"];
+  const tCount = k => CARDS.filter(c => c.ty === k && S.sel.includes(c.t)).length;
+  const nVF = VF.filter(v => S.sel.includes(v.t)).length;
+    app.innerHTML = `
+  <header class="top">
+    <div class="brand"><div class="tab-h" aria-hidden="true">EMC2</div>
+      <div class="brand-txt"><b>Les acteurs du jeu démocratique : l'opinion</b><span>3e · EMC · Révisions</span>
+        <div class="chips"><span class="chip">${ico("pin",13)} Collège Plan Menu · Coublevie · 3e</span><span class="chip">${ico("user",13)} Jeanne Cador · Enseignante</span></div></div></div>
+    <div class="navbtns"><button class="ghost" id="toBadges">${ico("medal",16)} Badges et bilan</button></div>
+  </header>
+
+  ${due ? `<div class="review-banner"><p><b>${due} carte${due > 1 ? "s" : ""} à revoir aujourd'hui.</b> Ce sont celles que vous ne saviez pas : revoyez-les pour bien les retenir.</p><button class="go" id="goDue">${ico("loop",18)} Les revoir</button></div>` : ""}
+
+  <section class="dash fade-in" aria-label="Votre progression">
+    <div class="player">
+      <div class="lvl" title="Niveau ${lv.n} sur ${LEVELS.length}">${lv.n}<small>NIV.</small></div>
+      <div class="pinfo">
+        <div class="pname"><h2>${esc(lv.name)}</h2></div>
+        <div class="xpbar"><i style="width:${pct(lv.p)}%"></i></div>
+        <div class="xptxt"><span>${S.xp} XP</span><span>${lv.next ? "niveau suivant : " + pct(lv.next) + " % du chapitre" : "niveau maximum"}</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat ready"><b>${pct(g)} %</b><span>du chapitre maîtrisé</span></div>
+      <div class="stat"><b>${acquired}<small class="muted" style="font-size:16px">/${CARDS.length}</small></b><span>cartes acquises</span></div>
+      <div class="stat fire"><b>${dayStreak()}</b><span>jour${dayStreak() > 1 ? "s" : ""} de révision d'affilée</span></div>
+      <div class="stat"><b>${nb}<small class="muted" style="font-size:16px">/${BADGES.length}</small></b><span>badges gagnés</span></div>
+    </div>
+  </section>
+
+  <section class="how" aria-label="Comment ça marche">
+    <h3>Comment ça marche ?</h3>
+    <ol>
+      <li><span><b>Relisez</b> la leçon en cartes si besoin, avant de vous tester.</span></li>
+      <li><span><b>Choisissez</b> un mode de révision : flip cards, QCM, vrai ou faux.</span></li>
+      <li><span><b>Flip cards</b> : retournez la carte, puis glissez-la à droite si vous saviez, à gauche sinon.</span></li>
+      <li><span><b>Entraînez-vous</b> avec le défi QCM et le vrai ou faux.</span></li>
+    </ol>
+    <p>Les cartes non sues reviennent le lendemain. Chaque bonne réponse rapporte des points (XP) ; cinq badges sont à gagner.</p>
+  </section>
+
+
+
+  <div class="sec-title"><h3>Le mode de révision</h3><span class="muted" style="font-size:14px">${p.length} cartes à réviser</span></div>
+  <div class="modes">
+    <div class="mode">
+      <h4>${ico("flip",22)} Flip cards</h4>
+      <p>Lisez la question, cherchez la réponse dans votre tête, retournez la carte. Puis glissez-la : à droite « je sais », à gauche « je ne sais pas ».</p>
+      <div class="seg" role="group" aria-label="Nombre de cartes">${sizes.map(s => `<button data-size="${s}" aria-pressed="${String(S.size) === String(s)}">${s}</button>`).join("")}</div>
+      <button class="go" id="goFlip" ${p.length ? "" : "disabled"}>Commencer ${ico("arrow",18)}</button>
+    </div>
+    <div class="mode">
+      <h4>${ico("quiz",22)} Défi QCM</h4>
+      <p>10 questions à choix multiples, corrigées tout de suite. Pas de limite de temps, mais un bonus si vous répondez en moins de 20 secondes.</p>
+      <button class="go alt" id="goQcm" ${p.length >= 4 ? "" : "disabled"}>Lancer le défi ${ico("arrow",18)}</button>
+    </div>
+    <div class="mode" style="grid-column:1/-1">
+      <h4>${ico("vf",22)} Vrai ou faux ?</h4>
+      <span class="tagt">Info ou intox</span>
+      <p>Des affirmations à juger : vraies ou fausses ? Chaque réponse est corrigée et expliquée. Sans faute, vous gagnez le badge « Détecteur d'intox ».</p>
+      <button class="go alt" id="goVF" ${nVF >= 4 ? "" : "disabled"}>Jouer ${ico("arrow",18)}</button>
+    </div>
+  </div>
+  <div class="relire">${ico("book",22)}<p><b>Relire la leçon :</b> les textes à connaître, les définitions et les connaissances, d'un coup d'œil. <button class="linkbtn" id="goList">Cliquez ici</button></p></div>
+
+  <div class="sec-title"><h3>Vos badges</h3><button class="linkbtn" id="toBadges2">Voir le détail</button></div>
+  <div class="badge-strip">
+    ${BADGES.map(b => `<div class="medal${S.badges[b.id] ? "" : " locked"}" title="${esc(b.desc)}"><div class="disc">${ico(b.icon,30)}</div><span>${esc(b.name)}</span></div>`).join("")}
+  </div>
+  <p class="foot">Votre progression est enregistrée dans ce navigateur, sur cet appareil.</p>`;
+
+  app.querySelectorAll("[data-size]").forEach(b => b.onclick = () => { S.size = b.dataset.size === "Tout" ? "Tout" : +b.dataset.size; save(); keepScroll(home); });
+  $("#goFlip").onclick = () => startFlip(pick(p, S.size === "Tout" ? p.length : S.size).map(c => c.id));
+  $("#goQcm").onclick = startQcm;
+  $("#goVF").onclick = startVF;
+  $("#goList").onclick = () => listView("home");
+  $("#toBadges").onclick = $("#toBadges2").onclick = badgesView;
+  const gd = $("#goDue"); if (gd) gd.onclick = () => startFlip(shuffle(dueIds()));
+}
+
+/* =========================================================
+   FLIP CARDS À GLISSER
+   ========================================================= */
+let F = null;
+function startFlip(ids){
+  if (!ids.length) return;
+  F = {queue: ids.slice(), total: ids.length, done: 0, i: 0, flipped: false, combo: 0, xp0: S.xp, res: {}, requeue: {}, busy: false};
+  view = "flip"; renderFlip(); window.scrollTo(0, 0);
+}
+function boxDots(id){
+  const b = box(id); let h = "";
+  for (let i = 1; i <= 5; i++) h += `<i class="${i <= b ? "on" : ""}"></i>`;
+  return `<span class="fbox" title="Niveau de la carte : ${b}/5">${h}</span>`;
+}
+function frontHtml(c){
+  const kc = TYPES[c.ty].color;
+  if (c.ty === "dat" && c.q) return `<div class="qwrap"><span class="qk" style="--kc:${kc}">${ico("scale",15)} Répondez à la question</span><div class="q qlong">${esc(c.q)}</div></div>`;
+  if (c.ty === "dat") return `<div class="qwrap"><span class="qk" style="--kc:${kc}">${ico("scale",15)} ${c.per ? "Donnez les dates" : "Donnez la date"}</span><div class="q qlong">${esc(c.e)}</div></div>`;
+  if (c.ty === "con") return `<div class="qwrap"><span class="qk" style="--kc:${kc}">${ico("bulb",15)} Répondez à la question</span><div class="q qlong">${c.q}</div></div>`;
+  return `<div class="qwrap"><span class="qk" style="--kc:${kc}">${ico("book",15)} Donnez la définition</span><div class="q">${esc(c.w)}</div></div>`;
+}
+function backHtml(c){
+  const plus = c.p ? `<div class="plus"><b class="lab">Pour aller plus loin</b>${c.p}</div>` : "";
+  if (c.ty === "dat" && c.q) return `<p class="qback">${esc(c.q)}</p><div class="ans-label">Réponse</div><div class="ans">${esc(c.a)}</div>${c.d ? `<div class="det">${c.d}</div>` : ""}`;
+  if (c.ty === "dat") return `<p class="qback">${esc(c.e)}</p><div class="ans-label">${c.per ? "Dates" : "Date"}</div><div class="ans big">${esc(c.w)}</div>${c.d ? `<div class="det">${c.d}</div>` : ""}`;
+  if (c.ty === "con") return `<p class="qback">${strip(c.q)}</p><div class="ans-label">Réponse</div><div class="ans">${esc(c.a)}</div>${c.d ? `<div class="det">${c.d}</div>` : ""}${plus}`;
+  return `<p class="qback">${esc(c.w)}</p><div class="ans-label">Définition</div><div class="ans">${esc(c.a)}</div>${c.d ? `<div class="det">${c.d}</div>` : ""}`;
+}
+function renderFlip(){
+  if (F.i >= F.queue.length) return endFlip();
+  const c = byId[F.queue[F.i]], th = THEMES[c.t];
+  F.flipped = false; F.busy = false;
+  app.innerHTML = `
+  <div class="sess-head">
+    <button class="ghost" id="quit" aria-label="Retour à l'accueil">${ico("back",16)}</button>
+    <div class="prog" aria-hidden="true"><i style="width:${pct(F.done / F.total)}%"></i></div>
+    <span class="sess-count">${F.done}/${F.total}</span>
+    <span class="combo" id="combo">${F.combo >= 2 ? "×" + F.combo : ""}</span>
+  </div>
+  <div class="stage fade-in">
+    <div class="swipe" id="sw">
+      <span class="sstamp ok" id="stOk">Je sais</span><span class="sstamp ko" id="stKo">Je ne sais pas</span>
+      <div class="flip" id="flip" tabindex="0" role="button" aria-label="Retourner la carte">
+        <div class="face front" style="--c:${th.color}">
+          <div class="fhead"><span class="ftag">${esc(tagOf(c))}</span>${boxDots(c.id)}</div>
+          <div class="ruled">${frontHtml(c)}<div class="hint">Touchez la carte pour la retourner</div></div>
+        </div>
+        <div class="face back" style="--c:${th.color}">
+          <div class="fhead"><span class="ftag">Corrigé · ${esc(tagOf(c))}</span>${boxDots(c.id)}</div>
+          <div class="ruled">${backHtml(c)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="actions"><button class="go reveal" id="reveal">${ico("flip",18)} Retourner la carte</button></div>
+  <p class="keys">Espace : retourner · flèche droite : je sais · flèche gauche : je ne sais pas</p>`;
+  $("#quit").onclick = () => { save(); home(); };
+  $("#reveal").onclick = doFlip;
+  bindSwipe();
+}
+function doFlip(){
+  if (view !== "flip" || F.busy) return;
+  F.flipped = !F.flipped;
+  $("#flip").classList.toggle("flipped", F.flipped);
+  if (F.flipped && !$("#sbtns")) {
+    $("#actions").innerHTML = `<div class="sbtns" id="sbtns">
+      <button class="sb-ko" data-r="0">${ico("back",20)} Je ne sais pas</button>
+      <button class="sb-ok" data-r="1">Je sais ${ico("arrow",20)}</button></div>
+      <p class="swipehint">ou glissez la carte : <b style="color:var(--ko)">← je ne sais pas</b> · <b style="color:var(--ok)">je sais →</b></p>`;
+    app.querySelectorAll("[data-r]").forEach(b => b.onclick = e => { e.stopPropagation(); fly(b.dataset.r === "1"); });
+  }
+}
+function bindSwipe(){
+  const sw = $("#sw"), stOk = $("#stOk"), stKo = $("#stKo");
+  let st = null;
+  const setStamp = dx => {
+    const k = Math.min(1, Math.abs(dx) / 110);
+    stOk.style.opacity = dx > 0 && F.flipped ? k : 0;
+    stKo.style.opacity = dx < 0 && F.flipped ? k : 0;
+  };
+  sw.addEventListener("pointerdown", e => {
+    if (F.busy || (e.pointerType === "mouse" && e.button !== 0)) return;
+    st = {x: e.clientX, y: e.clientY, dx: 0, drag: false, id: e.pointerId};
+    sw.classList.remove("anim");
+  });
+  sw.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st.drag = true; try { sw.setPointerCapture(e.pointerId); } catch(_) {} }
+    if (!st.drag) return;
+    st.dx = F.flipped ? dx : dx * .25; // avant de retourner, la carte résiste
+    sw.style.transform = `translateX(${st.dx}px) rotate(${st.dx / 20}deg)`;
+    setStamp(st.dx);
+  });
+  const end = e => {
+    if (!st || (e && e.pointerId !== st.id)) return;
+    const s = st; st = null;
+    if (!s.drag) { if (e && e.type === "pointerup") doFlip(); return; }
+    const lim = Math.min(120, sw.offsetWidth * .28);
+    if (F.flipped && Math.abs(s.dx) > lim) { fly(s.dx > 0); return; }
+    sw.classList.add("anim"); sw.style.transform = ""; setStamp(0);
+    if (!F.flipped && Math.abs(s.dx) > 20) { const h = sw.querySelector(".front .hint"); if (h) { h.textContent = "Retournez d'abord la carte pour vérifier !"; h.style.color = "var(--mid)"; } }
+  };
+  sw.addEventListener("pointerup", end);
+  sw.addEventListener("pointercancel", end);
+}
+function fly(ok){
+  if (view !== "flip" || F.busy) return;
+  if (!F.flipped) { doFlip(); return; }
+  F.busy = true;
+  const sw = $("#sw");
+  $(ok ? "#stOk" : "#stKo").style.opacity = 1;
+  if (reduced()) { rateFlip(ok); return; }
+  sw.classList.add("anim");
+  sw.style.transform = `translateX(${ok ? 130 : -130}vw) rotate(${ok ? 24 : -24}deg)`;
+  setTimeout(() => rateFlip(ok), 300);
+}
+function rateFlip(ok){
+  const id = F.queue[F.i];
+  grade(id, ok);
+  if (!(id in F.res)) F.res[id] = ok;
+  let gain;
+  if (ok) { F.combo++; S.bestStreak = Math.max(S.bestStreak, F.combo); gain = 10 + Math.min(F.combo - 1, 5) * 2; }
+  else { F.combo = 0; gain = 1; }
+  addXP(gain);
+  const n = F.requeue[id] || 0; // une carte non sue revient quelques cartes plus loin
+  if (!ok && n < 2) { F.queue.splice(Math.min(F.queue.length, F.i + 4), 0, id); F.requeue[id] = n + 1; }
+  if (!F.queue.slice(F.i + 1).includes(id)) F.done++;
+  F.i++;
+  save(); checkBadges();
+  renderFlip();
+  if (F.combo >= 2) { const el = $("#combo"); if (el) el.classList.add("pop"); }
+}
+function cardLine(c){ return c.ty === "dat" ? (c.q || c.e) : c.ty === "con" ? strip(c.q) : c.w; }
+function cardAns(c){ return c.ty === "dat" ? (c.q ? c.a : c.w) : c.a; }
+function missList(ids){
+  return `<div class="miss">${ids.map(i => { const c = byId[i], th = THEMES[c.t]; return `<details style="--c:${th.color}"><summary><span class="ftag">${esc(tagOf(c))}</span>${esc(cardLine(c))}</summary><p><b>${esc(cardAns(c))}</b></p>${c.d ? `<div style="margin-top:6px">${c.d}</div>` : ""}</details>`; }).join("")}</div>`;
+}
+function endFlip(){
+  view = "end"; track("session-flipcards"); report("Flip cards");
+  const ids = Object.keys(F.res);
+  const ko = ids.filter(i => !F.res[i]), ok = ids.filter(i => F.res[i]);
+  const r = ids.length ? ok.length / ids.length : 0;
+  const msg = r === 1 ? "Parfait !" : r >= .7 ? "Très bien !" : r >= .4 ? "Bon travail" : "Continuez !";
+  app.innerHTML = `
+  <div class="endcard fade-in">
+    <div><span class="ftag" style="color:var(--accent)">Session terminée</span><h2>${msg}</h2></div>
+    <div class="endstats">
+      <div class="stat"><b class="o">${ok.length}</b><span>sues du premier coup</span></div>
+      <div class="stat"><b class="k">${ko.length}</b><span>à retravailler</span></div>
+      <div class="stat"><b class="x">+${S.xp - F.xp0}</b><span>XP gagnés</span></div>
+      <div class="stat"><b>${pct(mastery(CARDS))} %</b><span>du chapitre maîtrisé</span></div>
+    </div>
+    ${ko.length ? `<div><h3 class="h3s">À retenir</h3>${missList(ko)}</div>` : ""}
+    <div class="row">
+      ${ko.length ? `<button class="go" id="again">${ico("loop",18)} Rejouer ces ${ko.length} cartes</button>` : ""}
+      <button class="go alt" id="more">Nouvelle session</button>
+      <button class="go alt" id="back">Accueil</button>
+    </div>
+  </div>`;
+  if (ko.length) $("#again").onclick = () => startFlip(shuffle(ko));
+  $("#more").onclick = () => { const p = pool(); if (p.length) startFlip(pick(p, S.size === "Tout" ? p.length : S.size).map(c => c.id)); else home(); };
+  $("#back").onclick = home;
+  if (r === 1 && ids.length >= 5) confetti();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   DÉFI QCM
+   ========================================================= */
+let Q = null, timerRAF = 0;
+function stopTimer(){ cancelAnimationFrame(timerRAF); }
+function startQcm(){
+  const list = pick(pool(), 10);
+  if (list.length < 4) return;
+  Q = {list: list.map(c => makeQ(c)), i: 0, score: 0, xp0: S.xp, wrong: []};
+  view = "qcm"; renderQcm(); window.scrollTo(0, 0);
+}
+function qHead(it, tag, right){
+  const c = it.c, th = THEMES[c.t];
+  return `<div class="face fade-in" style="--c:${th.color};min-height:0">
+    <div class="fhead"><span class="ftag">${tag} · ${esc(tagOf(c))}</span><span class="fbox">${right}</span></div>
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="ruled" style="padding-block:14px"><div class="q qsmall" style="padding-block:4px">${it.prompt}</div></div>
+  </div>`;
+}
+function renderQcm(){
+  if (Q.i >= Q.list.length) return endQcm();
+  const it = Q.list[Q.i], c = it.c;
+  app.innerHTML = `
+  <div class="sess-head">
+    <button class="ghost" id="quit" aria-label="Retour à l'accueil">${ico("back",16)}</button>
+    <div class="prog" aria-hidden="true"><i style="width:${pct(Q.i / Q.list.length)}%"></i></div>
+    <span class="sess-count">${Q.i + 1}/${Q.list.length}</span>
+    <span class="combo">${Q.score} pt${Q.score > 1 ? "s" : ""}</span>
+  </div>
+  ${qHead(it, "Défi", "bonus si moins de 20 s")}
+  <div class="qcm-opts">${it.opts.map((o, i) => `<button class="opt" data-ok="${o === it.good ? 1 : 0}"><span class="l">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+  <div id="fb"></div>`;
+  $("#quit").onclick = () => { stopTimer(); save(); home(); };
+  const t0 = performance.now(), LIM = 20000;
+  stopTimer();
+  (function tk(){ const e = performance.now() - t0, bar = $("#tbar"); if (!bar) return; bar.style.width = Math.max(0, 100 - e / LIM * 100) + "%"; if (e < LIM) timerRAF = requestAnimationFrame(tk); })();
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    stopTimer();
+    const fast = performance.now() - t0 < LIM, ok = b.dataset.ok === "1";
+    app.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("good"); });
+    if (!ok) b.classList.add("bad");
+    grade(c.id, ok);
+    if (ok) { Q.score++; addXP(12 + (fast ? 5 : 0)); } else Q.wrong.push(c.id);
+    save();
+    $("#fb").innerHTML = `<div class="feedback ${ok ? "" : "ko"} fade-in"><b class="v" style="color:${ok ? "var(--ok)" : "var(--ko)"}">${ok ? (fast ? "Bonne réponse, et rapide !" : "Bonne réponse") : "Pas tout à fait"}</b>
+      <div><b>${c.ty === "con" ? esc(c.a) : esc(cardLine(c)) + " : " + esc(cardAns(c))}</b></div>${c.d ? `<div style="margin-top:4px">${c.d}</div>` : ""}</div>
+      <button class="go" id="next" style="width:100%;margin-top:12px">${Q.i + 1 < Q.list.length ? "Question suivante" : "Voir mon score"} ${ico("arrow",18)}</button>`;
+    $("#next").onclick = () => { Q.i++; renderQcm(); };
+    $("#next").focus({preventScroll:true});
+    checkBadges();
+  });
+}
+function endQcm(){
+  view = "end"; track("session-qcm"); report("QCM");
+  const perfect = Q.score === Q.list.length && Q.list.length >= 10;
+  if (perfect) addXP(30);
+  save(); checkBadges();
+  app.innerHTML = `
+  <div class="endcard fade-in">
+    <div><span class="ftag" style="color:var(--accent)">Défi QCM terminé</span><h2>${Q.score}/${Q.list.length}${perfect ? " · Sans faute !" : ""}</h2></div>
+    <div class="endstats">
+      <div class="stat"><b class="o">${Q.score}</b><span>bonnes réponses</span></div>
+      <div class="stat"><b class="k">${Q.wrong.length}</b><span>erreurs</span></div>
+      <div class="stat"><b class="x">+${S.xp - Q.xp0}</b><span>XP gagnés</span></div>
+      <div class="stat"><b>${pct(mastery(CARDS))} %</b><span>du chapitre maîtrisé</span></div>
+    </div>
+    ${Q.wrong.length ? `<div><h3 class="h3s">Corrigé de vos erreurs</h3>${missList(Q.wrong)}</div>` : ""}
+    <div class="row">
+      ${Q.wrong.length ? `<button class="go" id="again">${ico("flip",18)} Retravailler mes erreurs en flip cards</button>` : ""}
+      <button class="go alt" id="more">Nouveau défi</button>
+      <button class="go alt" id="back">Accueil</button>
+    </div>
+  </div>`;
+  if (Q.wrong.length) $("#again").onclick = () => startFlip(shuffle(Q.wrong));
+  $("#more").onclick = startQcm;
+  $("#back").onclick = home;
+  if (perfect) confetti();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   VRAI OU FAUX
+   ========================================================= */
+const VF_N = 10;
+let V = null;
+function startVF(){
+  const src = VF.filter(v => S.sel.includes(v.t));
+  if (src.length < 4) return;
+  V = {list: shuffle(src).slice(0, VF_N), i: 0, score: 0, xp0: S.xp, wrong: [], answered: false};
+  view = "vf"; renderVF(); window.scrollTo(0, 0);
+}
+function renderVF(){
+  if (V.i >= V.list.length) return endVF();
+  const it = V.list[V.i], th = THEMES[it.t];
+  V.answered = false;
+  app.innerHTML = `
+  <div class="sess-head">
+    <button class="ghost" id="quit" aria-label="Retour à l'accueil">${ico("back",16)}</button>
+    <div class="prog" aria-hidden="true"><i style="width:${pct(V.i / V.list.length)}%"></i></div>
+    <span class="sess-count">${V.i + 1}/${V.list.length}</span>
+    <span class="combo">${V.score} pt${V.score > 1 ? "s" : ""}</span>
+  </div>
+  <div class="face fade-in" style="--c:${th.color};min-height:0">
+    <div class="fhead"><span class="ftag">Vrai ou faux</span><span class="fbox">info ou intox ?</span></div>
+    <div class="ruled" style="padding-block:22px"><div class="q qsmall">${esc(it.s)}</div></div>
+  </div>
+  <div class="vfbtns"><button class="bv" data-v="1">Vrai</button><button class="bf" data-v="0">Faux</button></div>
+  <div id="fb"></div>
+  <p class="keys">Touche V : vrai · touche F : faux</p>`;
+  $("#quit").onclick = () => { save(); home(); };
+  app.querySelectorAll("[data-v]").forEach(b => b.onclick = () => answerVF(b.dataset.v === "1"));
+}
+function answerVF(val){
+  if (view !== "vf" || V.answered) return;
+  V.answered = true;
+  const it = V.list[V.i], ok = val === it.v;
+  app.querySelectorAll("[data-v]").forEach(b => { b.disabled = true; if ((b.dataset.v === "1") === val) b.classList.add("picked"); });
+  if (ok) { V.score++; addXP(8); } else V.wrong.push(it);
+  markDay(); save();
+  $("#fb").innerHTML = `<div class="feedback ${ok ? "" : "ko"} fade-in"><b class="v" style="color:${ok ? "var(--ok)" : "var(--ko)"}">${ok ? "Bonne réponse" : "Raté"} : c'est ${it.v ? "vrai" : "faux"}</b><div>${esc(it.e)}</div></div>
+    <button class="go" id="next" style="width:100%;margin-top:12px">${V.i + 1 < V.list.length ? "Affirmation suivante" : "Voir mon score"} ${ico("arrow",18)}</button>`;
+  $("#next").onclick = () => { V.i++; renderVF(); };
+  $("#next").focus({preventScroll:true});
+}
+function endVF(){
+  view = "end"; track("session-vraifaux"); report("Vrai ou faux");
+  const n = V.list.length, perfect = V.score === n;
+  if (perfect) { addXP(20); confetti(); }
+  S.best.vf = Math.max(S.best.vf || 0, V.score);
+  save(); checkBadges({intox: perfect && n >= 6});
+  app.innerHTML = `
+  <div class="endcard fade-in">
+    <div><span class="ftag" style="color:var(--accent)">Vrai ou faux terminé</span><h2>${V.score}/${n}${perfect ? " · Aucune intox ne vous échappe !" : ""}</h2></div>
+    <div class="endstats">
+      <div class="stat"><b class="o">${V.score}</b><span>bonnes réponses</span></div>
+      <div class="stat"><b class="k">${V.wrong.length}</b><span>erreurs</span></div>
+      <div class="stat"><b class="x">+${S.xp - V.xp0}</b><span>XP gagnés</span></div>
+      <div class="stat"><b>${pct(mastery(CARDS))} %</b><span>du chapitre maîtrisé</span></div>
+    </div>
+    ${V.wrong.length ? `<div><h3 class="h3s">Corrigé de vos erreurs</h3><div class="miss">${V.wrong.map(it => `<details open style="--c:${THEMES[it.t].color}"><summary><span class="ftag">${it.v ? "Vrai" : "Faux"}</span>${esc(it.s)}</summary><p>${esc(it.e)}</p></details>`).join("")}</div></div>` : ""}
+    <div class="row">
+      <button class="go" id="more">${ico("loop",18)} Rejouer</button>
+      <button class="go alt" id="back">Accueil</button>
+    </div>
+  </div>`;
+  $("#more").onclick = startVF;
+  $("#back").onclick = home;
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   BADGES, BILAN ET LISTE DES CARTES
+   ========================================================= */
+function badgesView(){ view = "badges"; confirmReset = false; renderBadges(); }
+function renderBadges(){
+  const lv = level(), g = mastery(CARDS);
+  const bar = (label, color, m, bold) => `<div class="tbar" style="--c:${color}${bold ? ";font-weight:700" : ""}"><span>${esc(label)}</span><div class="mbar"><i style="width:${pct(m)}%"></i></div><b>${pct(m)}%</b></div>`;
+  app.innerHTML = `
+  <div class="sess-head"><button class="ghost" id="quit">${ico("back",16)} Accueil</button></div>
+  <section class="bilan fade-in">
+    ${g >= .7 ? `<span class="stamp">Prêt !</span>` : ""}
+    <span class="ftag" style="color:var(--accent)">Bilan de révision · EMC2</span>
+    <h2>Mon bilan</h2>
+    <div class="muted" style="font-size:14.5px">Niveau ${lv.n}/${LEVELS.length} · ${esc(lv.name)} · ${S.xp} XP · ${S.reviewed} cartes révisées · ${Object.keys(S.badges).length}/${BADGES.length} badges${S.best.vf != null ? " · meilleur vrai ou faux : " + S.best.vf + "/" + VF_N : ""}</div>
+    <div class="tbars">${bar("Tout le chapitre", "var(--ok)", g, true)}</div>
+    <h5 class="bh">Par type de cartes</h5>
+    <div class="tbars">${TY.map(k => bar(TYPES[k].label, TYPES[k].color, mastery(inType(k)))).join("")}</div>
+  </section>
+  <div class="sec-title"><h3>Badges</h3><span class="muted" style="font-size:14px">${Object.keys(S.badges).length} sur ${BADGES.length}</span></div>
+  <div class="badges-grid">
+    ${BADGES.map(b => { const has = !!S.badges[b.id]; return `<div class="bitem${has ? "" : " locked"}">${medal(b, !has)}<div><b>${esc(b.name)}</b><p>${esc(b.desc)}</p></div></div>`; }).join("")}
+  </div>
+  <div class="sec-title"><h3>Relire toutes les cartes</h3><button class="linkbtn" id="toList">Ouvrir la liste</button></div>
+  <div class="sec-title"><h3>Recommencer à zéro</h3></div>
+  <div class="confirm-box">
+    ${confirmReset ? `<span>Tout effacer (XP, badges, progression) ?</span><button class="danger" id="yes">Oui, tout effacer</button><button class="ghost" id="no">Annuler</button>`
+      : `<button class="danger" id="reset">Effacer ma progression</button>`}
+  </div>`;
+  $("#quit").onclick = home;
+  $("#toList").onclick = () => listView("badges");
+  if (confirmReset) { $("#yes").onclick = () => { S = fresh(); save(); home(); }; $("#no").onclick = () => { confirmReset = false; renderBadges(); }; }
+  else $("#reset").onclick = () => { confirmReset = true; renderBadges(); };
+  window.scrollTo(0, 0);
+}
+function listView(from){
+  view = "list";
+  const th = from === "home" ? selTh() : TH;
+  app.innerHTML = `<div class="sess-head"><button class="ghost" id="quit">${ico("back",16)} ${from === "home" ? "Accueil" : "Bilan"}</button></div>
+  <div class="sec-title" style="margin-top:0"><h3>La leçon en cartes</h3><span class="muted" style="font-size:14px">${CARDS.filter(c => th.includes(c.t)).length} cartes</span></div>
+  ${th.map(t => `<h4 class="listh">Textes et dates</h4>
+    <div class="timeline">${DATES.filter(d => d.t === t).sort((a, b) => a.key < b.key ? -1 : 1).map(d => `<div class="tl" style="--c:${THEMES[t].color}"><b>${esc(d.w)}</b>${esc(d.e)}</div>`).join("")}</div>
+    <h4 class="listh">Définitions</h4>
+    <div class="miss">${DEFS.filter(c => c.t === t).map(c => `<details style="--c:${THEMES[t].color}"><summary>${esc(c.w)}${c.cours ? ` <span class="ftag" style="margin-left:6px">leçon</span>` : ""}</summary><p>${esc(c.a)}</p>${c.d ? `<p class="muted">${esc(c.d)}</p>` : ""}</details>`).join("")}</div>
+    <h4 class="listh">Connaissances</h4>
+    <div class="miss">${CONS.filter(c => c.t === t).map(c => `<details style="--c:${THEMES[t].color}"><summary>${strip(c.q)}</summary><p><b>${esc(c.a)}</b></p>${c.d ? `<div class="muted" style="margin-top:6px">${c.d}</div>` : ""}${c.p ? `<div class="plus" style="margin-top:8px"><b class="lab">Pour aller plus loin</b>${c.p}</div>` : ""}</details>`).join("")}</div>`).join("")}`;
+  $("#quit").onclick = from === "home" ? home : badgesView;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Clavier ---------- */
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (view === "flip") {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); doFlip(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); fly(true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); fly(false); }
+  }
+  if (view === "vf") {
+    if (e.key === "v" || e.key === "V") answerVF(true);
+    if (e.key === "f" || e.key === "F") answerVF(false);
+  }
+});
+
+home();
+reportVisit();
+})();
+
+</script>
+<!-- Compteur de visites anonyme (GoatCounter, sans cookies) -->
+<script data-goatcounter="https://jeannehg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
